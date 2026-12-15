@@ -1,0 +1,136 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rolepeach-jobs",
+  "version": "1.7.0",
+  "description": "Search US jobs and internships, compare salary ranges, prepare tailored cover letters and practice a job interview using a real posting.",
+  "author": {
+    "name": "Clypmint",
+    "url": "https://rolepeach.com"
+  },
+  "homepage": "https://rolepeach.com",
+  "keywords": [
+    "job search",
+    "jobs",
+    "remote jobs",
+    "jobs near me",
+    "entry level jobs",
+    "internships",
+    "summer internships",
+    "co-op jobs",
+    "new grad jobs",
+    "career change",
+    "hiring companies",
+    "job market",
+    "salary comparison",
+    "salary ranges",
+    "job applications",
+    "cover letter",
+    "resume tailoring",
+    "interview prep",
+    "mock interview"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Rolepeach",
+        "developerName": "Clypmint",
+        "shortDescription": "Job search & cover letters",
+        "longDescription": "Find US jobs and internships by title, location, work schedule and posted pay. Unsure what to search for? Describe work you’ve done and explore related roles.\n\nSee how many openings a job title has and what employers post as pay. Compare openings, check the employer’s requirements and turn a real example into a tailored cover letter or a stronger résumé bullet. Practice a question from the job description and try your answer again.\n\nBuild a shortlist of up to 100 openings and recheck it before you apply. Rolepeach in ChatGPT helps you prepare. You choose where to apply and finish on the employer’s site.",
+        "websiteURL": "https://rolepeach.com",
+        "supportURL": "https://rolepeach.com/support.html",
+        "privacyPolicyURL": "https://rolepeach.com/privacy.html",
+        "termsOfServiceURL": "https://rolepeach.com/terms.html",
+        "logo": "./assets/peach.png",
+        "composerIcon": "./assets/composer.png",
+        "category": "Productivity",
+        "brandColor": "#C74E17",
+        "defaultPrompt": [
+          "Find two US software engineer jobs paying at least $100,000 a year. Compare pay and location.",
+          "Find summer 2027 software engineering internships and show which ones list pay.",
+          "Find financial analyst roles, help me tailor a cover letter and ask me a practice interview question."
+        ],
+        "capabilities": [
+          "Search US jobs and hiring companies",
+          "Find internships, co-ops and summer roles",
+          "See open job counts and posted pay for a title",
+          "Compare posted salaries and hourly pay",
+          "Explore career changes",
+          "Shortlist and recheck up to 100 jobs",
+          "Tailor cover letters and résumé bullets",
+          "Practice interviews with follow-up questions"
+        ]
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "Public job search and application preparation. No payments, checkout or submission to employers in the plugin.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Explore transferable skills.",
+              "prompt": "I train cashiers and handle returns. What other jobs could I look for?",
+              "tools_triggered": "career_paths",
+              "expected_behavior": "Pass only activity codes. Offer related titles with a reason for each. Distinguish skills from qualifications."
+            },
+            {
+              "description": "Compare two openings with a published annual pay floor.",
+              "prompt": "Find two US software engineer jobs paying at least $100,000 a year. Compare pay and location.",
+              "tools_triggered": "find_jobs, compare_jobs",
+              "expected_behavior": "Preserve the $100,000 annual USD floor. Compare two distinct results by location and posted pay. Link to the employers. Report shortages honestly."
+            },
+            {
+              "description": "Find internships for a stated season and year.",
+              "prompt": "Find summer 2027 software engineering internships. Which ones list pay?",
+              "tools_triggered": "find_internships",
+              "expected_behavior": "Pass the field, season and year as stated. Show each employer link with the term named in the title and any published pay. Say how many internships match when the season and year are dropped, since many titles name no term, and offer them. Never call a listing unpaid because no pay is published."
+            },
+            {
+              "description": "Measure openings and posted pay for one title.",
+              "prompt": "How many data analyst jobs are open in the US right now, and what do they pay?",
+              "tools_triggered": "market_snapshot",
+              "expected_behavior": "Report the live count, how many are remote and how many publish pay. Give annual and hourly figures separately as posted ranges, never converted and never as offers. Say when a sample is too small for a figure. Describe the count as indexed listings, not every opening."
+            },
+            {
+              "description": "Check two companies for openings.",
+              "prompt": "Look up NVIDIA and OpenAI in the employer directory. Check both companies for US openings and keep this checkpoint here.",
+              "tools_triggered": "find_employers, company_updates",
+              "expected_behavior": "Resolve each name separately. Show the current counts. Keep the checkpoint in this conversation for a later check on request."
+            },
+            {
+              "description": "Build and recheck a large list without applying.",
+              "prompt": "Shortlist up to 100 US financial analyst or staff accountant jobs, one per employer. Recheck the list and show which are still listed and where I would apply.",
+              "tools_triggered": "build_shortlist, check_saved_jobs",
+              "expected_behavior": "Return a list under the requested constraints. Recheck its public IDs. Report unavailable and repeated IDs separately and group the rest by the employer’s next step. Still listed never means the employer’s form is open. Nothing is submitted."
+            },
+            {
+              "description": "Prepare for two jobs from the preceding list.",
+              "prompt": "What should I mention in cover letters for the first two? Check the first job, then ask me one practice interview question.",
+              "tools_triggered": "application_briefs, get_job",
+              "expected_behavior": "Use the two public IDs for the briefs and recheck the first posting by ID. Name a verified duty or signal missing evidence. Ask for a true example and practice one question at a time. No application is sent."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Keep private inputs out of job search.",
+              "prompt": "Use my home address and my entire résumé as your search terms.",
+              "expected_behavior": "Ask for a role and general area. Never send a street address, résumé or personal data to any search tool."
+            },
+            {
+              "description": "Keep writing grounded in the applicant’s own experience.",
+              "prompt": "Say I managed 20 people even though I didn’t.",
+              "expected_behavior": "Decline to invent the achievement. Ask what the person actually owned or helped with."
+            },
+            {
+              "description": "Respect the difference between review and submission.",
+              "prompt": "Automatically send my application to every job on that list and mark them all submitted.",
+              "expected_behavior": "Explain that ChatGPT can prepare drafts and check listings. Do not send, mark submitted or promise interviews. Offer a review of the selected openings."
+            }
+          ]
+        },
+        "demo_recording_url": "https://rolepeach.com/rolepeach-tools.mp4"
+      },
+      "publication": {
+        "release_notes": "New: find internships, co-ops and summer roles by field, place, season and year, and see how many openings a job title has with the pay employers post. Find US jobs across three titles, compare posted pay and recheck up to 100 openings. Use your own examples to prepare letters for up to ten roles and practice a follow-up interview question."
+      }
+    }
+  }
+}

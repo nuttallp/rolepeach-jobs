@@ -1,0 +1,23 @@
+{
+  "name": "rolepeach-jobs",
+  "version": "1.7.0",
+  "description": "Find US jobs and internships, compare posted pay, and plan cover letters and interview answers from the duties in a real posting.",
+  "author": {
+    "name": "Clypmint"
+  },
+  "homepage": "https://rolepeach.com",
+  "repository": "https://github.com/nuttallp/rolepeach-jobs",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "job-search",
+    "internships",
+    "salary",
+    "cover-letter",
+    "interview-prep",
+    "careers"
+  ],
+  "logo": "assets/peach.png",
+  "skills": "skills",
+  "mcpServers": "mcp.json"
+}

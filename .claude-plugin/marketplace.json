@@ -1,0 +1,15 @@
+{
+  "name": "rolepeach",
+  "description": "Rolepeach job search for Claude: find US jobs and internships, compare posted pay, and plan applications.",
+  "owner": {
+    "name": "Clypmint",
+    "url": "https://rolepeach.com"
+  },
+  "plugins": [
+    {
+      "name": "rolepeach-jobs",
+      "source": "./",
+      "description": "Find US jobs and internships, compare posted pay, and plan cover letters and interview answers from the duties in a real posting."
+    }
+  ]
+}

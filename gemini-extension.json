@@ -1,0 +1,11 @@
+{
+  "name": "rolepeach-jobs",
+  "version": "1.7.0",
+  "description": "Find US jobs and internships, compare posted pay, and plan cover letters and interview answers from a real posting.",
+  "mcpServers": {
+    "rolepeach-jobs": {
+      "httpUrl": "https://rolepeach.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

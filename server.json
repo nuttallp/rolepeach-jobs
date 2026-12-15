@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.rolepeach/jobs",
+  "title": "Rolepeach job search",
+  "description": "Find US jobs and internships, compare posted pay, plan cover letters and interview prep. No account.",
+  "version": "1.7.0",
+  "websiteUrl": "https://rolepeach.com",
+  "icons": [
+    {
+      "src": "https://rolepeach.com/peach.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://rolepeach.com/mcp"
+    }
+  ]
+}

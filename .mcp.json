@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rolepeach-jobs": {
+      "type": "http",
+      "url": "https://rolepeach.com/mcp"
+    }
+  }
+}
