@@ -2,9 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.rolepeach/jobs",
   "title": "Rolepeach job search",
-  "description": "Find US jobs and internships, compare posted pay, plan cover letters and interview prep. No account.",
-  "version": "1.7.0",
+  "description": "Search US jobs and internships; Peach writes each application from your résumé for you to approve.",
+  "version": "1.8.0",
   "websiteUrl": "https://rolepeach.com",
+  "repository": {
+    "url": "https://github.com/nuttallp/rolepeach-jobs",
+    "source": "github"
+  },
   "icons": [
     {
       "src": "https://rolepeach.com/peach.png",

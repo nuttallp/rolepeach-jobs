@@ -1,6 +1,6 @@
 {
   "name": "rolepeach",
-  "description": "Rolepeach job search for Claude: find US jobs and internships, compare posted pay, and plan applications.",
+  "description": "Rolepeach for Claude: search US jobs and internships, compare posted pay, and have Peach write each application from your résumé.",
   "owner": {
     "name": "Clypmint",
     "url": "https://rolepeach.com"
@@ -9,7 +9,7 @@
     {
       "name": "rolepeach-jobs",
       "source": "./",
-      "description": "Find US jobs and internships, compare posted pay, and plan cover letters and interview answers from the duties in a real posting."
+      "description": "Search US jobs and internships, compare posted pay, and have Peach write each application from your résumé. Nothing is sent until you approve it."
     }
   ]
 }

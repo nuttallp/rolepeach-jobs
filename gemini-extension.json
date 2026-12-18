@@ -1,7 +1,7 @@
 {
   "name": "rolepeach-jobs",
-  "version": "1.7.0",
-  "description": "Find US jobs and internships, compare posted pay, and plan cover letters and interview answers from a real posting.",
+  "version": "1.8.0",
+  "description": "Search US jobs and internships, compare posted pay, and have Peach write each application from your résumé. Nothing is sent until you approve it.",
   "mcpServers": {
     "rolepeach-jobs": {
       "httpUrl": "https://rolepeach.com/mcp"

@@ -1,4 +1,4 @@
 {
  "$schema":"https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
- "mcpServers":{"rolepeach-jobs":{"type":"streamable-http","url":"https://rolepeach.com/mcp","extensions":{"com.openai":{"auth":{"type":"none"}}}}}
+ "mcpServers":{"rolepeach-jobs":{"type":"streamable-http","url":"https://rolepeach.com/mcp","extensions":{"com.openai":{"auth":{"type":"mixed","authorizationUrl":"https://app.rolepeach.com/oauth/authorize","tokenUrl":"https://app.rolepeach.com/oauth/token","registrationUrl":"https://app.rolepeach.com/oauth/register","client":{"mode":"dcr"},"resource":"https://rolepeach.com/mcp"}}}}}
 }

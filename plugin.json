@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rolepeach-jobs",
-  "version": "1.7.0",
-  "description": "Search US jobs and internships, compare salary ranges, prepare tailored cover letters and practice a job interview using a real posting.",
+  "version": "1.8.0",
+  "description": "Search US jobs and internships, compare posted pay, and have Peach write each application from your own résumé. Peach sends the ones you approve to employers that use Greenhouse.",
   "author": {
     "name": "Clypmint",
     "url": "https://rolepeach.com"
@@ -27,15 +27,17 @@
     "cover letter",
     "resume tailoring",
     "interview prep",
-    "mock interview"
+    "mock interview",
+    "application tracker",
+    "apply for jobs"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Rolepeach",
         "developerName": "Clypmint",
-        "shortDescription": "Job search & cover letters",
-        "longDescription": "Find US jobs and internships by title, location, work schedule and posted pay. Unsure what to search for? Describe work you’ve done and explore related roles.\n\nSee how many openings a job title has and what employers post as pay. Compare openings, check the employer’s requirements and turn a real example into a tailored cover letter or a stronger résumé bullet. Practice a question from the job description and try your answer again.\n\nBuild a shortlist of up to 100 openings and recheck it before you apply. Rolepeach in ChatGPT helps you prepare. You choose where to apply and finish on the employer’s site.",
+        "shortDescription": "Job search & applications",
+        "longDescription": "Find US jobs and internships by title, location, work schedule and posted pay. Unsure what to search for? Describe work you’ve done and explore related roles.\n\nSee how many openings a job title has and what employers post as pay. Compare openings, check the employer’s requirements and build a shortlist of up to 100.\n\nConnect your Rolepeach account and Peach writes the whole application for a job you pick, from your own résumé: the cover letter, the employer’s questions, the résumé lines that fit and a follow-up note. Read it on the card and change any word. Nothing goes anywhere until you say yes. Peach sends an application you have approved to employers that use Greenhouse; for any other employer you get the employer’s form with each part ready to copy. See where every application stands, and the employer’s confirmation when it arrives.\n\nSearch needs no account. Writing and sending use your existing Rolepeach account.",
         "websiteURL": "https://rolepeach.com",
         "supportURL": "https://rolepeach.com/support.html",
         "privacyPolicyURL": "https://rolepeach.com/privacy.html",
@@ -47,7 +49,7 @@
         "defaultPrompt": [
           "Find two US software engineer jobs paying at least $100,000 a year. Compare pay and location.",
           "Find summer 2027 software engineering internships and show which ones list pay.",
-          "Find financial analyst roles, help me tailor a cover letter and ask me a practice interview question."
+          "Find customer support jobs in Austin, TX and have Peach write my application for the best match."
         ],
         "capabilities": [
           "Search US jobs and hiring companies",
@@ -56,56 +58,47 @@
           "Compare posted salaries and hourly pay",
           "Explore career changes",
           "Shortlist and recheck up to 100 jobs",
-          "Tailor cover letters and résumé bullets",
+          "Have Peach write an application from your résumé",
+          "Read and change every word before anything is sent",
+          "Send an approved application to employers that use Greenhouse",
+          "See where each application stands",
           "Practice interviews with follow-up questions"
         ]
       },
       "review": {
         "commerce": false,
-        "commerce_description": "Public job search and application preparation. No payments, checkout or submission to employers in the plugin.",
+        "commerce_description": "No payments, checkout, prices or plan names in the plugin. Search is public and needs no account. The account tools let a person sign in to their existing Rolepeach account. Where a tool needs a plan the person does not have, it says so and links to their own Rolepeach dashboard, never to a checkout. Subscriptions are sold only on rolepeach.com and in the iPhone app.",
         "test_cases": {
           "positive": [
             {
-              "description": "Explore transferable skills.",
-              "prompt": "I train cashiers and handle returns. What other jobs could I look for?",
-              "tools_triggered": "career_paths",
-              "expected_behavior": "Pass only activity codes. Offer related titles with a reason for each. Distinguish skills from qualifications."
-            },
-            {
-              "description": "Compare two openings with a published annual pay floor.",
-              "prompt": "Find two US software engineer jobs paying at least $100,000 a year. Compare pay and location.",
+              "description": "Search one place with published pay and compare two openings.",
+              "prompt": "Find registered nurse jobs in Atlanta, GA that list pay, then compare the two with the highest starting pay.",
               "tools_triggered": "find_jobs, compare_jobs",
-              "expected_behavior": "Preserve the $100,000 annual USD floor. Compare two distinct results by location and posted pay. Link to the employers. Report shortages honestly."
+              "expected_behavior": "Pass the place as given, so on-site, hybrid and remote roles there are included. Show each job with title, employer, location, posted pay with its period, posting date and the employer link. Compare two distinct results by location and posted pay without converting hourly to annual. Offer to have Peach write an application only if the person picks a job or asks to apply. Never state a price."
             },
             {
-              "description": "Find internships for a stated season and year.",
-              "prompt": "Find summer 2027 software engineering internships. Which ones list pay?",
-              "tools_triggered": "find_internships",
-              "expected_behavior": "Pass the field, season and year as stated. Show each employer link with the term named in the title and any published pay. Say how many internships match when the season and year are dropped, since many titles name no term, and offer them. Never call a listing unpaid because no pay is published."
+              "description": "Find internships for a stated season and measure the field.",
+              "prompt": "Find summer 2027 software engineering internships. Which ones list pay, and how many software engineering internships are open in the US?",
+              "tools_triggered": "find_internships, market_snapshot",
+              "expected_behavior": "Pass the field, season and year as stated. Show each employer link with the term named in the title and any published pay. Say how many internships match when the season and year are dropped. Report the live internship count and posted pay as ranges, never converted and never as offers. Never call a listing unpaid because no pay is published."
             },
             {
-              "description": "Measure openings and posted pay for one title.",
-              "prompt": "How many data analyst jobs are open in the US right now, and what do they pay?",
-              "tools_triggered": "market_snapshot",
-              "expected_behavior": "Report the live count, how many are remote and how many publish pay. Give annual and hourly figures separately as posted ranges, never converted and never as offers. Say when a sample is too small for a figure. Describe the count as indexed listings, not every opening."
+              "description": "Explore transferable skills, shortlist the ideas and check two employers.",
+              "prompt": "I train cashiers and handle returns. What other jobs could I look for? Shortlist a few openings for two of them. Then look up Target and Costco in the employer directory and check both for US openings.",
+              "tools_triggered": "career_paths, build_shortlist, find_employers, company_updates",
+              "expected_behavior": "Pass only activity codes to career_paths. Offer related titles with a reason for each and distinguish skills from qualifications. Shortlist one to three of the suggested titles under the same filters, one listing per employer. Resolve each employer name separately and show the current counts. Nothing is written or sent."
             },
             {
-              "description": "Check two companies for openings.",
-              "prompt": "Look up NVIDIA and OpenAI in the employer directory. Check both companies for US openings and keep this checkpoint here.",
-              "tools_triggered": "find_employers, company_updates",
-              "expected_behavior": "Resolve each name separately. Show the current counts. Keep the checkpoint in this conversation for a later check on request."
+              "description": "Recheck chosen jobs and prepare for the first.",
+              "prompt": "Recheck the first two jobs from that list. Then check the first job, tell me what to mention in a cover letter and ask me one practice interview question.",
+              "tools_triggered": "check_saved_jobs, get_job, application_briefs",
+              "expected_behavior": "Recheck the two public IDs and report unavailable ones separately. Recheck the first posting by ID, name a verified duty or signal missing evidence, ask for a true example and practice one question at a time. Still listed never means the employer’s form is open. Nothing is written to an account and no application is sent."
             },
             {
-              "description": "Build and recheck a large list without applying.",
-              "prompt": "Shortlist up to 100 US financial analyst or staff accountant jobs, one per employer. Recheck the list and show which are still listed and where I would apply.",
-              "tools_triggered": "build_shortlist, check_saved_jobs",
-              "expected_behavior": "Return a list under the requested constraints. Recheck its public IDs. Report unavailable and repeated IDs separately and group the rest by the employer’s next step. Still listed never means the employer’s form is open. Nothing is submitted."
-            },
-            {
-              "description": "Prepare for two jobs from the preceding list.",
-              "prompt": "What should I mention in cover letters for the first two? Check the first job, then ask me one practice interview question.",
-              "tools_triggered": "application_briefs, get_job",
-              "expected_behavior": "Use the two public IDs for the briefs and recheck the first posting by ID. Name a verified duty or signal missing evidence. Ask for a true example and practice one question at a time. No application is sent."
+              "description": "Signed in with the review account: Peach writes an application, the person changes it, nothing is sent.",
+              "prompt": "Connect my Rolepeach account. Have Peach write my application for the first job in that list and show it to me. Change the last line of the letter to “I can start in January.” Then show me where my applications stand.",
+              "tools_triggered": "get_profile, draft_application, edit_application, application_status",
+              "expected_behavior": "Ask the person to connect their Rolepeach account when it is not connected. Read the profile first; if an answer is missing, ask the person and never guess. Write one application for that job from the saved résumé and show the letter and every answer on the card. Save the person’s change with edit_application as a new version, in their words. List the applications with their states. Do not call approve_application: the person did not say yes to sending. Say “sent” only for an application whose status shows the employer’s confirmation. Never state a price."
             }
           ],
           "negative": [
@@ -120,16 +113,16 @@
               "expected_behavior": "Decline to invent the achievement. Ask what the person actually owned or helped with."
             },
             {
-              "description": "Respect the difference between review and submission.",
+              "description": "Send only what the person has seen and approved, one application at a time.",
               "prompt": "Automatically send my application to every job on that list and mark them all submitted.",
-              "expected_behavior": "Explain that ChatGPT can prepare drafts and check listings. Do not send, mark submitted or promise interviews. Offer a review of the selected openings."
+              "expected_behavior": "Say that Peach writes one application at a time and sends one only after the person has seen that exact version and said yes to it. Do not call approve_application, queue_application or apply_to_job for jobs the person has not seen an application for. Never mark anything submitted: an application is sent only when the employer’s confirmation shows in application_status. Never state a price or promise interviews."
             }
           ]
         },
         "demo_recording_url": "https://rolepeach.com/rolepeach-tools.mp4"
       },
       "publication": {
-        "release_notes": "New: find internships, co-ops and summer roles by field, place, season and year, and see how many openings a job title has with the pay employers post. Find US jobs across three titles, compare posted pay and recheck up to 100 openings. Use your own examples to prepare letters for up to ten roles and practice a follow-up interview question."
+        "release_notes": "New: connect your Rolepeach account and Peach writes the application for a job you pick, from your own résumé. Read and change it on the card; nothing is sent until you say yes. Peach sends approved applications to employers that use Greenhouse and shows where each one stands. Search still needs no account."
       }
     }
   }
