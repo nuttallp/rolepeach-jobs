@@ -1,0 +1,26 @@
+{
+  "name": "rolepeach-jobs",
+  "displayName": "Rolepeach",
+  "version": "1.8.0",
+  "description": "Search US jobs and internships, compare posted pay, and have Peach write each application from your résumé. Peach sends one only after you approve it, or under a standing permission you set up.",
+  "author": {
+    "name": "Rolepeach",
+    "url": "https://rolepeach.com"
+  },
+  "homepage": "https://rolepeach.com",
+  "repository": "https://github.com/nuttallp/rolepeach-jobs",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "job-search",
+    "internships",
+    "salary",
+    "compare-pay",
+    "cover-letter",
+    "job-applications",
+    "interview-prep",
+    "careers",
+    "hiring"
+  ],
+  "privacyPolicyUrl": "https://rolepeach.com/privacy.html"
+}
