@@ -9,7 +9,7 @@
     {
       "name": "rolepeach-jobs",
       "source": "./",
-      "description": "Search US jobs and internships, compare posted pay, and have Peach write each application from your résumé. Nothing is sent until you approve it."
+      "description": "Search US jobs and internships, compare posted pay, and have Peach write each application from your résumé. Peach sends one only after you approve it, or under a standing permission you set up."
     }
   ]
 }
