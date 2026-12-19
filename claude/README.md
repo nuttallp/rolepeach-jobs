@@ -1,13 +1,9 @@
 # Rolepeach
 
 
-Rolepeach lets an AI assistant search US jobs and internships, compare the pay employers post, and, once you connect your Rolepeach account, have Peach write each application from your own résumé. It is a remote MCP server. There is nothing to install or run.
+Rolepeach lets an AI assistant search US jobs and internships, compare the pay employers post, and, once you connect your Rolepeach account, have Peach write each application from your own résumé. It is a remote MCP server. Nothing runs on your computer.
 
-Server URL:
-
-```
-https://rolepeach.com/mcp
-```
+Server URL: https://rolepeach.com/mcp
 
 Transport is Streamable HTTP. The server has 29 tools. The 11 search tools only read public listings and need no account or key. The 18 account tools act on your own Rolepeach account and ask you to connect it the first time one is used (OAuth 2.0 with dynamic client registration and PKCE): six of them read it, twelve change it, and three of those twelve send an application to an employer.
 
@@ -73,61 +69,6 @@ Ten of the account tools are marked destructive in the server's annotations. `sa
 - It covers US listings only.
 
 Full documentation: https://rolepeach.com/mcp-server
-
-## Connect it
-
-**Claude (claude.ai and Claude Desktop):** Settings, then Connectors, then Add custom connector. Paste the server URL. Search works at once; the first account tool asks you to connect Rolepeach.
-
-**Claude Code**, as a plugin (adds the server and the job-search skill):
-
-```
-/plugin marketplace add nuttallp/rolepeach-jobs
-/plugin install rolepeach-jobs --marketplace nuttallp/rolepeach-jobs
-```
-
-or the server alone:
-
-```bash
-claude mcp add --transport http rolepeach https://rolepeach.com/mcp
-```
-
-**ChatGPT and Codex:** this repository is an Agent Plugins bundle (a root manifest, a server entry and one skill).
-
-**Cursor / Grok Build:** add this to your MCP configuration.
-
-```json
-{
-  "mcpServers": {
-    "rolepeach": {
-      "url": "https://rolepeach.com/mcp"
-    }
-  }
-}
-```
-
-**VS Code:**
-
-```bash
-code --add-mcp '{"name":"rolepeach","type":"http","url":"https://rolepeach.com/mcp"}'
-```
-
-**Gemini CLI:**
-
-```bash
-gemini extensions install https://github.com/nuttallp/rolepeach-jobs
-```
-
-**Codex:**
-
-```bash
-codex mcp add rolepeach --url https://rolepeach.com/mcp
-```
-
-**Any other MCP client:** add a remote Streamable HTTP server with the URL above. Search needs no authentication; the account tools use OAuth 2.0.
-
-## What is in this repository
-
-The plugin manifests, the job-search skill, and the registry metadata for the hosted server. The server itself runs at rolepeach.com and is not part of this repository.
 
 ## Privacy, terms and support
 
