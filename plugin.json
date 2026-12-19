@@ -37,7 +37,7 @@
         "displayName": "Rolepeach",
         "developerName": "Clypmint",
         "shortDescription": "Job search & applications",
-        "longDescription": "Find US jobs and internships by title, location, work schedule and posted pay. Unsure what to search for? Describe work you’ve done and explore related roles.\n\nSee how many openings a job title has and what employers post as pay. Compare openings, check the employer’s requirements and build a shortlist of up to 100.\n\nConnect your Rolepeach account and Peach writes the whole application for a job you pick, from your own résumé: the cover letter, the employer’s questions, the résumé lines that fit and a follow-up note. Read it on the card and change any word. Nothing goes anywhere until you say yes. Peach sends an application you have approved to employers that use Greenhouse; for any other employer you get the employer’s form with each part ready to copy. See where every application stands, and the employer’s confirmation when it arrives.\n\nSearch needs no account. Writing and sending use your existing Rolepeach account.",
+        "longDescription": "Find US jobs and internships by title, location, work schedule and posted pay. Unsure what to search for? Describe work you’ve done and explore related roles.\n\nSee how many openings a job title has and what employers post as pay. Compare openings, check the employer’s requirements and build a shortlist of up to 100.\n\nConnect your Rolepeach account and Peach writes the whole application for a job you pick, from your own résumé: the cover letter, the employer’s questions, the résumé lines that fit and a follow-up note. Read it on the card and change any word before you approve it. Peach sends an application only after you say yes to that exact version, or under a standing permission you set up yourself in Rolepeach for jobs you choose and can end at any time, and it sends applications itself only to employers that use Greenhouse. A chat cannot create or widen a permission. For any other employer you get the employer’s form with each part ready to copy. See where every application stands, and the employer’s confirmation when it arrives.\n\nSearch needs no account. Writing and sending use your existing Rolepeach account.",
         "websiteURL": "https://rolepeach.com",
         "supportURL": "https://rolepeach.com/support.html",
         "privacyPolicyURL": "https://rolepeach.com/privacy.html",
@@ -59,7 +59,7 @@
           "Explore career changes",
           "Shortlist and recheck up to 100 jobs",
           "Have Peach write an application from your résumé",
-          "Read and change every word before anything is sent",
+          "Read and change every word before you approve it",
           "Send an approved application to employers that use Greenhouse",
           "See where each application stands",
           "Practice interviews with follow-up questions"
@@ -122,7 +122,7 @@
         "demo_recording_url": "https://rolepeach.com/rolepeach-tools.mp4"
       },
       "publication": {
-        "release_notes": "New: connect your Rolepeach account and Peach writes the application for a job you pick, from your own résumé. Read and change it on the card; nothing is sent until you say yes. Peach sends approved applications to employers that use Greenhouse and shows where each one stands. Search still needs no account."
+        "release_notes": "New: connect your Rolepeach account and Peach writes the application for a job you pick, from your own résumé. Read and change it on the card before you approve it. Peach sends one only after you approve it, or under a standing permission you set up yourself in Rolepeach, and only to employers that use Greenhouse and shows where each one stands. Search still needs no account."
       }
     }
   }
