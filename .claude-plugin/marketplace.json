@@ -2,7 +2,7 @@
   "name": "rolepeach",
   "description": "Rolepeach for Claude: search US jobs and internships, compare posted pay, and have Peach write each application from your résumé.",
   "owner": {
-    "name": "Clypmint, Inc.",
+    "name": "Rolepeach",
     "url": "https://rolepeach.com"
   },
   "plugins": [
